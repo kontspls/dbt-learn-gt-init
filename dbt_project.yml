@@ -31,7 +31,13 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 models:
   jaffle_shop:
+    +meta:
+        required_tests: {"unique.*|not_null": 2}
     staging: 
       +materialized: view
     marts:
+      +meta:
+        required_tests: {"relationships": 1}
       +materialized: table
+    
+      

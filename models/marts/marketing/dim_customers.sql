@@ -50,7 +50,7 @@ final as (
     union all
 
     select
-        null as customer_id,
+        0 as customer_id,
         'TOTAL' as first_name,
         null as last_name,
         null as employee_id,

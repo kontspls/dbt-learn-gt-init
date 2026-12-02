@@ -1,9 +1,9 @@
-{{ config(
+{#{{ config(
     materialized='incremental',
     unique_key='order_id',
     incremental_strategy='merge',
 ) 
-}}
+}}#}
 
 
 with orders as (
@@ -38,6 +38,6 @@ final as (
 )
 
 select * from final
-{% if is_incremental() %}
+{#{% if is_incremental() %}
   where final.order_date > (select max(order_date) from {{ this }})
-{% endif %}
+{% endif %}#}

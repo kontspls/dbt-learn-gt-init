@@ -1,0 +1,9 @@
+models:
+  - name: int_orders__pivoted
+    description: one unique payment per row
+    columns:
+      - name: order_id
+        description: the primary key
+        data_tests:
+          - unique
+          - not_null

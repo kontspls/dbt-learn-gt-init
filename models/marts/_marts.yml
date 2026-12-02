@@ -1,0 +1,19 @@
+models:
+  - name: fct_orders
+    columns:
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+                to: ref('dim_customers')
+                field: customer_id
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_customers
+    columns: 
+      - name: customer_id
+        data_tests:
+         - unique
+         - not_null
