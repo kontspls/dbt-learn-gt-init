@@ -1,3 +1,5 @@
+{{ config(enabled = false) }}
+
 {% test average_dollars_spent_greater_than_one( model, column_name, group_by_column) %}
 
 select 

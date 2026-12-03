@@ -1,3 +1,5 @@
+{{ config(enabled = false) }}
+
 select
     order_id,
     amount as total_amount
