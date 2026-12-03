@@ -5,10 +5,16 @@ packages:
 - package: dbt-labs/codegen
   name: codegen
   version: 0.14.1
+- package: godatadriven/dbt_date
+  name: dbt_date
+  version: 0.21.0
+- package: metaplane/dbt_expectations
+  name: dbt_expectations
+  version: 0.10.9
 - package: tnightengale/dbt_meta_testing
   name: dbt_meta_testing
   version: 0.4.0
 - package: dbt-labs/dbt_utils
   name: dbt_utils
   version: 1.4.2
-sha1_hash: bf76a1de80bd0b7febd60799579e0ef5a4ba2431
+sha1_hash: 3b4b4a2c9db1e8c5a4a1c05b24ff7b6ac43223a7
