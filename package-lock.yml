@@ -8,7 +8,4 @@ packages:
 - package: dbt-labs/dbt_utils
   name: dbt_utils
   version: 1.4.1
-- package: infinitelambda/dq_tools
-  name: dq_tools
-  version: 1.11.0
-sha1_hash: a74fe1b8af240bed5607fd743084d8736156a5fd
+sha1_hash: 1ea82163858558f5aaa1ae3d094a97a247158d55

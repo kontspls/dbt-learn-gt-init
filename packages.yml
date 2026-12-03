@@ -5,5 +5,3 @@ packages:
     version: 1.4.1
   - package: tnightengale/dbt_meta_testing
     version: 0.4.0
-  - package: infinitelambda/dq_tools
-    version: 1.11.0
