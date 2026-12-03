@@ -1,4 +1,7 @@
 packages:
+- package: dbt-labs/audit_helper
+  name: audit_helper
+  version: 0.14.0
 - package: dbt-labs/codegen
   name: codegen
   version: 0.14.1
@@ -7,5 +10,5 @@ packages:
   version: 0.4.0
 - package: dbt-labs/dbt_utils
   name: dbt_utils
-  version: 1.4.1
-sha1_hash: 1ea82163858558f5aaa1ae3d094a97a247158d55
+  version: 1.4.2
+sha1_hash: bf76a1de80bd0b7febd60799579e0ef5a4ba2431
