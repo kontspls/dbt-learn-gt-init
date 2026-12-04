@@ -1,4 +1,9 @@
-{{ config(enabled = false) }}
+{{ config(
+    enabled = True,
+    warn_if =  "> 0",
+    error_if = "> 10",
+    store_failures = true
+) }}
 
 select
     order_id,

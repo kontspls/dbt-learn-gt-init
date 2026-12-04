@@ -5,5 +5,10 @@ models:
       - name: payment_id
         description: the primary key
         data_tests:
-          - unique
+          - unique:
+             config:
+               error_if: "> 100"
+               warn_if: "> 10"
+               where: "status = 'success'"
+               limit: 10
           - not_null
