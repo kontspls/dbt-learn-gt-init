@@ -1,0 +1,80 @@
+unit_tests:
+  # Verifies the staging model preserves order statuses from its source.
+  - name: test_stg_orders_status
+    model: stg_jaffle_shop__orders
+    given:
+      - input: source('jaffle_shop', 'orders')
+        rows:
+          - { id: 1, status: placed}
+          - { id: 2, status: shipped}
+          - { id: 3, status: completed}
+          - { id: 4, status: return pending}
+          - { id: 5, status: returned}
+          - { id: 6, status: cancelled}
+
+    expect:
+      rows:
+        - { order_id: 1, status: placed}
+        - { order_id: 2, status: shipped}
+        - { order_id: 3, status: completed}
+        - { order_id: 4, status: return pending}
+        - { order_id: 5, status: returned}
+        - { order_id: 6, status: cancelled}
+  
+  # Verifies successful payments are summed, failed payments excluded,
+  # and orders without a successful payment get an amount of zero.
+  - name: test_fct_orders_payment_logic
+    model: fct_orders
+    given:
+      - input: ref('stg_jaffle_shop__orders')
+        rows:
+          - { order_id: 1, customer_id: 101, order_date: "2024-01-01" }
+          - { order_id: 2, customer_id: 101, order_date: "2024-01-02" }
+          - { order_id: 3, customer_id: 102, order_date: "2024-01-03" }
+          - { order_id: 4, customer_id: 102, order_date: "2024-01-04" }
+
+      - input: ref('stg_stripe__payments')
+        rows:
+          - { order_id: 1, status: success, amount: 10 }
+          - { order_id: 1, status: failed, amount: 100 }
+          - { order_id: 2, status: success, amount: 20 }
+          - { order_id: 2, status: success, amount: 30 }
+          - { order_id: 3, status: success, amount: 15 }
+          - { order_id: 3, status: failed, amount: 200 }
+          - { order_id: 4, status: failed, amount: 50 }
+
+    expect:
+      rows:
+        - { order_id: 1, customer_id: 101, order_date: "2024-01-01", amount: 10 }
+        - { order_id: 2, customer_id: 101, order_date: "2024-01-02", amount: 50 }
+        - { order_id: 3, customer_id: 102, order_date: "2024-01-03", amount: 15 }
+        - { order_id: 4, customer_id: 102, order_date: "2024-01-04", amount: 0 }
+  
+  # Verifies customer order aggregates, no-order customers, employee joins,
+  # and the grand-total row.
+  - name: test_dim_customers_orders_and_employees
+    model: dim_customers
+    given:
+      - input: ref('stg_jaffle_shop__customers')
+        rows:
+          - { customer_id: 101, first_name: Alex, last_name: Smith }
+          - { customer_id: 102, first_name: Sam, last_name: Jones }
+          - { customer_id: 103, first_name: Taylor, last_name: Lee }
+
+      - input: ref('fct_orders')
+        rows:
+          - { order_id: 1, customer_id: 101, order_date: "2024-01-02", amount: 40 }
+          - { order_id: 2, customer_id: 101, order_date: "2024-01-03", amount: 60 }
+          - { order_id: 3, customer_id: 103, order_date: "2024-01-04", amount: 25 }
+
+      - input: ref('employees')
+        rows:
+          - { customer_id: 101, employee_id: 901 }
+          - { customer_id: 103, employee_id: 903 }
+
+    expect:
+      rows:
+        - { customer_id: 101, first_name: Alex, last_name: Smith, employee_id: 901, first_order_date: "2024-01-02", most_recent_order_date: "2024-01-03", number_of_orders: 2, lifetime_value: 100 }
+        - { customer_id: 102, first_name: Sam, last_name: Jones, employee_id: null, first_order_date: null, most_recent_order_date: null, number_of_orders: 0, lifetime_value: null }
+        - { customer_id: 103, first_name: Taylor, last_name: Lee, employee_id: 903, first_order_date: "2024-01-04", most_recent_order_date: "2024-01-04", number_of_orders: 1, lifetime_value: 25 }
+        - { customer_id: 0, first_name: TOTAL, last_name: null, employee_id: null, first_order_date: null, most_recent_order_date: null, number_of_orders: 3, lifetime_value: 125 }  
